@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuario de Graduación 2026</title>
+    <style>
+        /* PALETA INSPIRADA EN "AUCTION NIGHT": NEGRO MATE, ORO Y PLATA */
+        :root {
+            --negro-fondo: #050505;      /* Negro más profundo */
+            --negro-tarjeta: #121212;
+            --oro-brillante: #d4af37;    
+            --oro-suave: #b8860b;       
+            --plata: #e0e0e0;            
+            --blanco-gala: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--negro-fondo);
+            color: var(--blanco-gala);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- DECORACIÓN DE DESTELLOS --- */
+        .star {
+            position: absolute;
+            background: var(--oro-brillante);
+            clip-path: polygon(50% 0%, 55% 45%, 100% 50%, 55% 55%, 50% 100%, 45% 55%, 0% 50%, 45% 45%);
+            opacity: 0;
+            animation: twinkle 4s infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        nav {
+            background-color: rgba(5, 5, 5, 0.95);
+            padding: 25px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--oro-brillante);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-logo {
+            color: var(--oro-brillante);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--plata);
+            text-decoration: none;
+            margin-left: 30px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.4s;
+        }
+
+        .nav-links a:hover {
+            color: var(--oro-brillante);
+            text-shadow: 0 0 8px var(--oro-brillante);
+        }
+
+        /* SECCIÓN INICIO */
+        #inicio {
+            height: 100vh;
+            background: radial-gradient(circle, #1a1a1a 0%, #050505 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid var(--oro-suave);
+        }
+
+        #inicio h1 {
+            font-size: 5rem;
+            color: var(--oro-brillante);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        /* CONTENEDOR */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--oro-brillante);
+            font-size: 3rem;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* GRUPO Y CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--negro-tarjeta);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: 0.5s;
+        }
+
+        .card:hover {
+            border-color: var(--oro-brillante);
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .card img {
+            width: 60%;
+            height: 200px;
+            object-fit: cover;
+display: block;
+margin: 20px auto;
+border-bottom: 1px solid var(--oro-suave);
+
+        }
+
+        .card-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* --- NUEVA SECCIÓN DE MOMENTOS (VIDEO) --- */
+        .momento-video-container {
+            background: #000;
+            border: 2px solid var(--oro-suave);
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+        }
+
+        /* Contenedor responsivo para video 16:9 */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-wrapper iframe, 
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .momento-descripcion {
+            margin-top: 30px;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .momento-descripcion h3 {
+            color: var(--oro-brillante);
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 2px solid var(--oro-brillante);
+        }
+
+        .creditos-finales h4 {
+            color: var(--oro-brillante);
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="star" style="top: 20%; left: 10%; width: 20px; height: 20px;"></div>
+    <div class="star" style="top: 60%; left: 85%; width: 15px; height: 15px; animation-delay: 1s;"></div>
+    <div class="star" style="top: 80%; left: 20%; width: 25px; height: 25px; animation-delay: 2s;"></div>
+
+    <nav>
+        <div class="nav-logo">GRAD. 2026</div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#grupo">Compañeros</a>
+            <a href="#momentos">Momentos</a>
+            <a href="#maestros">Maestros</a>
+            <a href="#contacto">Créditos</a>
+        </div>
+    </nav>
+
+    <section id="inicio">
+        <p>El Brillo de una Generación</p>
+        <h1>ANUARIO DIGITAL-2026</h1>
+        <p>Cobaeh Zapotlán</p>
+    </section>
+
+    <div class="container">
+        
+        <section id="grupo">
+            <h2>Grupo-6102</h2>
+            <div class="grid">
+
+                <div class="card">
+                    <img src="1.Aparicio.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+
+<div class="card-info">
+                        <h3>1. APARICIO DE LUCIO ERICK</h3>
+                        <p>Fecha de Nacimiento:02/06/2008<br>
+Color Favorito: Verde <br>
+Carrera: Finanzas<br>
+Metas: Ser millonario y superarse</p>
+                    </div>
+                </div>
+
+                <div class="card">
+    <img src="2.Gerardo.jpeg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+    
+    <div class="card-info">
+        <h3>2. ARTEAGA CHAVEZ GERARDO ISMAEL</h3>
+        <p>Fecha de Nacimiento: 02/06/2008<br>
+           Color Favorito: Verde <br>
+           Carrera: Finanzas<br>
+           Metas: Ser millonario y superarse
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="3.Yasmin.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+    
+    <div class="card-info">
+        <h3>3. CAMARGO HERNANDEZ YASMIN</h3>
+        <p>
+            Fecha de Nacimiento: 15/03/2008<br>
+            Color Favorito: Negro y Blanco <br>
+            Carrera: Nutricion<br>
+            Metas: Ser alguien en la vida<br>
+            Hobbies: Hacer ejercicio
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="4.Eduardo.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+    
+    <div class="card-info">
+        <h3>4. CERVANTES IBARRA JOSE EDUARDO</h3>
+        <p>
+            Fecha de Nacimiento: 17/06/2008<br>
+            Color Favorito: Verde <br>
+            Carrera: Veterinario<br>
+            Metas: Cumplir su carrera<br>
+            Hobbies: Montar toros
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="5.Nataly.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+    
+    <div class="card-info">
+        <h3>5. CORIA RANGEL NATHALY XIMENA</h3>
+        <p>
+            Fecha de Nacimiento: 22/02/2008<br>
+            Color Favorito: Rosa <br>
+            Carrera: Enfermeria<br>
+            Metas: Terminar la carrera<br>
+            Hobbies: Dormir
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="6.Cinthya.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+    
+    <div class="card-info">
+        <h3>6. CRUZ HERNANDEZ CYNTHIA</h3>
+        <p>
+            Fecha de Nacimiento: 04/12/2008<br>
+            Color Favorito: Rosa <br>
+            Carrera: Militar<br>
+            Metas: Tener una carrera<br>
+            Hobbies: Escuchar musica
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="7.Emanuel.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+    
+    <div class="card-info">
+        <h3>7. DE LUCIO GRANADOS EMMANUEL</h3>
+        <p>
+            Fecha de Nacimiento: 07/04/2008<br>
+            Color Favorito: Azul <br>
+            Carrera: Ingenieria Industrial<br>
+            Metas: Terminar su carrera<br>
+            Hobbies: Jugar futbol
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="8.Lisandro.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>8. DIAZ LEON LISANDRO LEONEL</h3>
+        <p>
+            Fecha de Nacimiento: 28/12/2008<br>
+            Color Favorito: Rojo <br>
+            Carrera: Gastronomia<br>
+            Metas: Viajar a E.U.A<br>
+            Hobbies: Trabajar
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="9.Zoe.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>9. FERREYRA MENESES ZOE ABIGAIL</h3>
+        <p>
+            Fecha de Nacimiento: 11/10/2008<br>
+            Color Favorito: Rosa y Blanco <br>
+            Carrera: Estudio del habla inglesa<br>
+            Metas: Viajar a Canada<br>
+            Hobbies: Dibujar
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="10.Yesica.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>10. GARCIA ROJAS YESICA</h3>
+        <p>
+            Fecha de Nacimiento: 25/05/2008<br>
+            Color Favorito: Morado y Negro <br>
+            Carrera: Ingenieria Aeronautica <br>
+            Metas: Estudiar biologia marina<br>
+            Hobbies: Natacion y Futbol
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="11.Irlanda.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>11. GARCIA VAZQUEZ IRLANDA ADALERY</h3>
+        <p>
+            Fecha de Nacimiento: 24/03/2008<br>
+            Color Favorito: Negro y Rosa <br>
+            Carrera: Idiomas <br>
+            Metas: Tener una carrera y trabajar<br>
+            Hobbies: Leer, escuchar musica y dibujar
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="12.Juan.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>12. GRANADOS TREJO JUAN JOSE</h3>
+        <p>
+            Fecha de Nacimiento: 1/12/2005<br>
+            Color Favorito: Negro <br>
+            Carrera: Nutricion <br>
+            Metas: Terminar la carrera <br>
+            Hobbies: Ir al GYM
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="13.Cesar.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>13. HERNANDEZ CHAVEZ CESAR LUIS</h3>
+        <p>
+            Fecha de Nacimiento: 11/05/2008<br>
+            Color Favorito: Morado <br>
+            Carrera: Mecanica <br>
+            Metas: Terminar carro deportivo <br>
+            Hobbies: Cocinar
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="14.Brayan.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>14. HERNANDEZ SOTO BRAYAN YAIR</h3>
+        <p>
+            Fecha de Nacimiento: 29/09/2008<br>
+            Color Favorito: Negro <br>
+            Carrera: Gastronomia <br>
+            Metas: Terminar Universidad <br>
+            Hobbies: Salir con su novia
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="15.Miriam.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>15. ITURBIDE MARTINEZ MIRIAM</h3>
+        <p>
+            Fecha de Nacimiento: 04/11/2008<br>
+            Color Favorito: Cafe <br>
+            Carrera: Militar <br>
+            Metas: Ser militar <br>
+            Hobbies: Ver series
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="16.Ramiro.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>16. LOPEZ SIMON IAN RAMIRO</h3>
+        <p>
+            Fecha de Nacimiento: 28/12/2008<br>
+            Color Favorito: Azul <br>
+            Carrera: Programacion <br>
+            Metas: Tener una casa <br>
+            Hobbies: Jugar videojuegos
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="17.Aranza.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>17. LUGARDO CORTES ARANZA</h3>
+        <p>
+            Fecha de Nacimiento: 10/05/2008<br>
+            Color Favorito: Azul <br>
+            Carrera: Animacion 2D <br>
+            Metas: Tener casa y carro <br>
+            Hobbies: Dibujar
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="18.Dana.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>18. MELENDEZ CUREÑO DANA ALEXANDRA</h3>
+        <p>
+            Fecha de Nacimiento: 19/10/2008<br>
+            Color Favorito: Lila, azul marino <br>
+            Carrera: Ingenieria agronoma, Fisioterapeuta <br>
+            Metas: Conocer paises <br>
+            Hobbies: Futbol
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="19.Geraldine.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>19. MORENO VELAZQUEZ GERALDINE XIMENA</h3>
+        <p>
+            Fecha de Nacimiento: 05/05/2008<br>
+            Color Favorito: Negro <br>
+            Carrera: Militar <br>
+            Metas: Dinero <br>
+            Hobbies: Dibujar
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="20.Diana.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>20. NERI SANTIAGO DIANA VALENTINA</h3>
+        <p>
+            Fecha de Nacimiento: 12/03/2008<br>
+            Color Favorito: Rosa <br>
+            Carrera: Enfermeria <br>
+            Metas: Tener un carro <br>
+            Hobbies: Pasar tiempo con familia
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="21.Fernando.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>21. OCHOA PACHECO FERNANDO</h3>
+        <p>
+            Fecha de Nacimiento: 01/10/2008<br>
+            Color Favorito: Cafe <br>
+            Carrera: Medicina <br>
+            Metas: Ser medico <br>
+            Hobbies: Escuchar musica
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="22.Kelly.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>22. OLMEDO ABASOLO KELLY SARAHI</h3>
+        <p>
+            Fecha de Nacimiento: 22/12/2008<br>
+            Color Favorito: Rojo <br>
+            Carrera: Ingenieria Mecanica <br>
+            Metas: Terminar la carrera <br>
+            Hobbies: Basquetbol
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="23.Jesus.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>23. OSORIO GONZALEZ JOSE DE JESUS</h3>
+        <p>
+            Fecha de Nacimiento: 12/02/2007<br>
+            Color Favorito: Azul <br>
+            Carrera: Administracion <br>
+            Metas: Tener una casa <br>
+            Hobbies: Futbol
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="24.Dafne.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>24. PEREZ FRANCISCO DAFNE CITLALI</h3>
+        <p>
+            Fecha de Nacimiento: 18/03/2008<br>
+            Color Favorito: Rosa <br>
+            Carrera: Psicologia <br>
+            Metas: Terminar la carrera <br>
+            Hobbies: Ver F1
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="25.Gerardo.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>25. PINEDA CRUZ LUIS GERARDO</h3>
+        <p>
+            Fecha de Nacimiento: 05/08/2008<br>
+            Color Favorito: Verde militar <br>
+            Carrera: Ingienieria <br>
+            Metas: Terminar carrera <br>
+            Hobbies: Trabajar
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="26.Marvin.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>26. PINEDA ROSALES MARVIN IMANOL</h3>
+        <p>
+            Fecha de Nacimiento: 30/06/2008<br>
+            Color Favorito: Rojo <br>
+            Carrera: Mecanico automotriz<br>
+            Metas: Ser alguien en la vida <br>
+            Hobbies: Manejar moto
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="27.Jehieli.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>27. PINEDA SANTIAGO JEHIELI</h3>
+        <p>
+            Fecha de Nacimiento: 22/04/2008<br>
+            Color Favorito: Rosa claro <br>
+            Carrera: Derecho<br>
+            Metas: Ser una mujer virtuosa <br>
+            Hobbies: Tocar instrumentos
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="28.Asdrubal.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>28. RODRIGUEZ EVIA ASDRUBAL</h3>
+        <p>
+            Fecha de Nacimiento: 18/05/2008<br>
+            Color Favorito: Verde <br>
+            Carrera: Finanzas<br>
+            Metas: Tener trabajo <br>
+            Hobbies: Manejar moto
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="29.Carlos.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>29. SANTIAGO FLORES CARLOS VALENTIN</h3>
+        <p>
+            Fecha de Nacimiento: 09/10/2008<br>
+            Color Favorito: Negro <br>
+            Carrera: Mecanica<br>
+            Metas: Ninguna <br>
+            Hobbies: Dormir
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <img src="30.Elizabeth.jpg" alt="Alumno" style="width: 180px !important; height: 180px !important; object-fit: cover !important; margin: 20px auto; display: block; border-radius: 10px;">
+<div class="card-info">
+        <h3>30. VARGAS HERNANDEZ ELIZABETH</h3>
+        <p>
+            Fecha de Nacimiento: 14/05/2008<br>
+            Color Favorito: Rosa y blanco <br>
+            Carrera: Militar<br>
+            Metas: Tener mucho dinero <br>
+            Hobbies: Bailar y cantar
+        </p>
+    </div>
+</div>
+          
+            </div>
+        </section>
+
+       
+<section id="momentos" style="margin-top: 100px;">
+    <h2>Recuerdos del 6102</h2>
+    
+    <div class="momento-video-container">
+        <div class="video-wrapper">
+            <video controls autoplay loop muted style="border-radius:10px;">
+                <source src="Anuario2.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="momento-descripcion">
+            <h3>Nuestra Noche de Gala</h3>
+            <p>Revive los mejores instantes de nuestra celebración. Entre risas, brindis y bailes, capturamos la esencia de una generación que brilla con luz propia.</p>
+        </div>
+
+        <!-- GALERÍA -->
+        <div class="galeria-momentos">
+            <a href="#img1"><img src="6102.1.jpg" alt="Recuerdo 1"></a>
+            <a href="#img2"><img src="6102.2.jpg" alt="Recuerdo 2"></a>
+            <a href="#img3"><img src="6102.3.jpg" alt="Recuerdo 3"></a>
+            <a href="#img4"><img src="6102.4.jpg" alt="Recuerdo 4"></a>
+        </div>
+    </div>
+
+
+        <section id="maestros">
+            <h2>Nuestros Maestros</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="Matematicas.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Prof. Mario Martinez Martinez</h3>
+                        <p>Materia: Tutor y Matematicas</p>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <img src="Historia.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Profa. Arminda Dorantes Fuentes</h3>
+                        <p>Materia: Historia y Quimica</p>
+                    </div>
+                </div>
+
+
+<div class="card">
+                    <img src="Ingles.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Profa. Angelina Ortega Trejo</h3>
+                        <p>Materia: Ingles </p>
+                    </div>
+                </div>
+
+
+
+<div class="card">
+                                        <img src="Español.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Profa. Rocio Ramirez Rodriguez </h3>
+                        <p>Materia: Español </p>
+                    </div>
+                </div>
+
+
+
+<div class="card">
+                                        <img src="Derecho.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Prof. Rafael Arista Melgarejo</h3>
+                        <p>Materia: Derecho y Economia</p>
+                    </div>
+                </div>
+
+
+<div class="card">
+                    <img src="Capacitacion.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Prof. Roberto Alonso Rodriguez Juarez</h3>
+                        <p>Materia: Capacitacion</p>
+                    </div>
+                </div>
+
+
+<div class="card">
+                    <img src="Humanidades.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Prof. Jose Augusto Hernandez Hernandez</h3>
+                        <p>Materia: Humanidades</p>
+                    </div>
+                </div>
+
+
+
+
+
+<div class="card">
+                                        <img src="Capacitacion2.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Profa. Vianey Reynoso Andablo </h3>
+                        <p>Materia: Capacitacion</p>
+                    </div>
+                </div>
+
+
+<div class="card">
+                    <img src="Artes.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Profa. Isela Erendira Ruiz Castañeda</h3>
+                        <p>Materia: Paraescolar de Artes</p>
+                    </div>
+                </div>
+
+
+<div class="card">
+                                        <img src="Biologia.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Profa. Marta Monroy Basilio </h3>
+                        <p>Materia: Biologia</p>
+                    </div>
+                </div>
+
+<div class="card">
+                    <img src="Musica.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Prof. Alfredo</h3>
+                        <p>Materia: Musica </p>
+                    </div>
+                </div>
+
+
+<div class="card">
+                    <img src="Fisica.jpg" alt="Maestro">
+                    <div class="card-info">
+                        <h3>Prof. Antonio Sosa Hurtado</h3>
+                        <p>Materia: Fisica</p>
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer id="contacto">
+        <div class="creditos-finales">
+            <h4>PROYECTO ANUARIO</h4>
+            <p>Realizado por: </p>
+            <p style="color: var(--oro-brillante); font-weight: bold; font-size: 1.4rem;">Irlanda Adalery Garcia Vazquez</p>
+            <p>Grupo 6102 | Generación 2026</p>
+            <div style="margin-top: 40px; border-top: 1px solid rgba(212, 175, 55, 0.3); padding-top: 20px;">
+                <p><small>&copy; 2026 Todos los derechos reservados.</small></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
